@@ -33,20 +33,8 @@ alias z.='zed .'
 alias fd='find . -type d -iname'
 alias ff='find . -type f -iname'
 
-# pip
-alias p='noglob pip'
-alias pi='pip install'
-alias pu='pip uninstall'
-alias pia='noglob pip install .[all]'
-alias pie='noglob pip install -e'
-alias piea='noglob pip install -e .[all]'
-alias pf='pip list | grep -i '
-
 # uv pip equivalents, could possibly become the default
-alias up='noglob uv pip'
 alias upi='uv pip install'
-alias upu='uv pip uninstall'
-alias upia='noglob uv pip install .[all]'
 alias upie='noglob uv pip install -e'
 alias upiea='noglob uv pip install -e .[all]'
 alias upf='uv pip list | grep -i '
