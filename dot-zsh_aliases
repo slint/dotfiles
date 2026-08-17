@@ -96,25 +96,25 @@ alias di="docker images"
 # docker compose
 alias dcup='docker compose up'
 alias dcupd='docker compose up -d'
-alias dcb='docker compose build'
-alias dcrm='docker compose rm'
 alias dcps='docker compose ps'
 alias dcstop='docker compose stop'
 alias dcrestart='docker compose restart'
+alias dcl='docker compose logs -f'
 
 # OpenShift
 alias oc="TERM=xterm-color oc"
 oct() {
-     TERMINAL_POD=$(oc get pods | grep terminal | awk '{print $1}')
-     oc rsh $TERMINAL_POD
+    oc project
+    oc rsh deployment/terminal bash -l
 }
 # Virtualenv
-alias v.cd='f() { cd ${VIRTUAL_ENV}/${1} }; f'
-alias v.sp='cd $(python -c "import site; print(site.getsitepackages()[0])")'
+alias v.a='source .venv/bin/activate'
+alias v.cd='f() { [[ -n "$VIRTUAL_ENV" ]] && cd ${VIRTUAL_ENV}/${1} }; f'
+alias v.sp='[[ -n "$VIRTUAL_ENV" ]] && cd $(python -c "import site; print(site.getsitepackages()[0])")'
 
 # Invenio-specific
-alias v.i='cd $VIRTUAL_ENV/var/instance'
-alias dsc_up='eval "$(docker-services-cli up --db ${DB:-postgresql} --search ${SEARCH:-opensearch} --mq ${MQ:-rabbitmq} --cache ${CACHE:-redis} --env)"'
+alias v.i='[[ -n "$VIRTUAL_ENV" ]] && cd $VIRTUAL_ENV/var/instance'
+alias dsc_up='eval "$(docker-services-cli up --db postgresql --search opensearch --mq rabbitmq --cache redis --env)"'
 alias dsc_down='docker-services-cli down'
 
 # Tunneling
