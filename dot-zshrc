@@ -16,20 +16,17 @@ zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit snippet OMZP::common-aliases
-zinit snippet OMZP::eza
+zinit snippet OMZL::async_prompt.zsh
+zinit snippet OMZL::git.zsh
+zinit snippet OMZP::git
 
 ## Plugins - Lazy Loading
-# oh-my-zsh libraries
-zinit wait'1' lucid for OMZL::clipboard.zsh
-zinit wait'1' lucid for OMZL::git.zsh
-zinit wait'1' lucid for OMZL::async_prompt.zsh
-
-# oh-my-zsh plugins
+# oh-my-zsh plugins/libraries
+zinit wait'2' lucid for OMZL::clipboard.zsh
 zinit wait'2' lucid for OMZP::brew
 zinit wait'2' lucid for OMZP::colored-man-pages
 zinit wait'2' lucid for OMZP::extract
 zinit wait'2' lucid for OMZP::gh
-zinit wait'2' lucid for OMZP::git
 zinit wait'2' lucid for OMZP::pip
 zinit wait'2' lucid for OMZP::rust
 zinit wait'2' lucid for OMZP::tmux
@@ -46,6 +43,10 @@ if [[ -n ${ZDOTDIR}/.zcompdump(#qN.mh+24) ]]; then
 else
   compinit -C
 fi
+
+# fzf-tab: pipe completion menus through fzf (must be after compinit, before cdreplay)
+# zinit light Aloxaf/fzf-tab
+
 zinit cdreplay -q
 
 # Keybindings
