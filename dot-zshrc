@@ -55,6 +55,15 @@ bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
 bindkey '^[[Z' reverse-menu-complete
 
+# fzf-pick a file under cwd, copy absolute path to clipboard
+_copy-path-widget() {
+  local p=$(fzf < /dev/tty)
+  [[ -n $p ]] && print -n -- ${p:A} | pbcopy
+  zle reset-prompt
+}
+zle -N _copy-path-widget
+bindkey '^X^P' _copy-path-widget
+
 # History
 export HISTIGNORE="&:ls:ll:l:cd:[bf]g:exit:pwd:clear:mount:umount:[ \t]*"
 export HISTFILESIZE=1000000000
@@ -77,6 +86,11 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu select
 zstyle ':completion:*' file-sort modification
+
+# Suppress blob/tree completion for commands that take a commit/ref —
+# the zsh-bundled _git offers `commits tags trees blobs`; we only want refs.
+zstyle ':completion:*:*:git-(show|cherry-pick|revert|reset|rebase|diff|range-diff|log):*' \
+  tag-order 'commits tags'
 
 # Disable some zsh weirdness
 unsetopt autocd
@@ -202,7 +216,8 @@ alias claude="$HOME/.claude/local/claude"
   doggo completions zsh > "$dir/_doggo" 2>/dev/null
   gh completion --shell zsh > "$dir/_gh" 2>/dev/null
   oc completion zsh > "$dir/_oc" 2>/dev/null
-  fnm completions --shell zsh > "$dir/_fnm" 2>/dev/null
+  op completion zsh > "$dir/_op" 2>/dev/null
+  herdr completion zsh > "$dir/_herdr" 2>/dev/null
 } &!
 
 ## Aliases
