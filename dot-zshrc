@@ -107,9 +107,26 @@ export LC_CTYPE="en_US.UTF-8"
 # FZF Integration
 eval "$(fzf --zsh)"
 
+# Load secrets as env vars from 1Password items tagged `shell-env`.
+# Item title is the variable name; the value comes from the `credential` field.
+loadsecret() {
+  local names name value
+  names=$(op item list --vault Personal --tags shell-env --format json \
+    | jq -r '.[].title' | sort | fzf -m --prompt='secret> ') || return
+  while IFS= read -r name; do
+    [[ -n $name ]] || continue
+    if value=$(op read --no-newline "op://Personal/$name/credential"); then
+      export "$name=$value"
+      print -r -- "exported $name"
+    else
+      print -r -- "failed to read $name" >&2
+    fi
+  done <<< "$names"
+}
+
 # atuin (comes after fzf to use for ctrl-r history search)
 . "$HOME/.atuin/bin/env"
-eval "$(atuin init zsh --disable-up-arrow)"
+eval "$(atuin init zsh --disable-up-arrow --disable-ai)"
 eval "$(atuin gen-completions --shell zsh)"
 
 # Custom completion function for atuin script names
@@ -154,9 +171,6 @@ _atuin() {
 # Register the completion
 compdef _atuin atuin
 
-# Zoxide
-eval "$(zoxide init --cmd cd zsh)"
-
 # psql and pg_* commands
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 
@@ -172,13 +186,6 @@ export PATH="$PATH:$HOME/.rvm/bin"
 
 # broot integration
 source "$HOME/.config/broot/launcher/bash/br"
-
-# fnm
-FNM_PATH="$HOME/Library/Application Support/fnm"
-if [ -d "$FNM_PATH" ]; then
-  export PATH="$HOME/Library/Application Support/fnm:$PATH"
-  eval "`fnm env`"
-fi
 
 # bun completions
 source "$HOME/.bun/_bun"
@@ -202,8 +209,15 @@ esac
 export MAGICK_HOME=/opt/homebrew/opt/imagemagick/
 export PATH="/opt/homebrew/opt/imagemagick/bin:$PATH"
 
-# Claude (local installation)
-alias claude="$HOME/.claude/local/claude"
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:$HOME/.lmstudio/bin"
+# End of LM Studio CLI section
+
+# opencode
+export PATH=$HOME/.opencode/bin:$PATH
+
+# Amp CLI
+export PATH="$HOME/.amp/bin:$PATH"
 
 ## Background Completion Generation
 {
@@ -239,6 +253,18 @@ _direnv_lazy_init() {
 autoload -U add-zsh-hook
 add-zsh-hook chpwd _direnv_lazy_init
 
+# Zoxide (guard for non-interactive shells, e.g. Claude Code subprocesses)
+# See: https://github.com/ajeetdsouza/zoxide/issues/1208
+if [[ $- == *i* ]]; then
+  eval "$(zoxide init --cmd cd zsh)"
+fi
+
 ## Uncomment to profile
 # zprof
 
+
+# Vite+ bin (https://viteplus.dev)
+. "$HOME/.vite-plus/env"
+
+# sentry
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
