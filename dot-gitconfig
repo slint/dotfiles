@@ -1,27 +1,18 @@
 [user]
-	name = Alex Ioannidis
-	email = a.ioannidis@cern.ch
-	signingkey = /Users/aioannid/.ssh/id_ed25519.pub
+    name = Alex Ioannidis
+    email = a.ioannidis@cern.ch
+    signingkey = /Users/aioannid/.ssh/id_ed25519.pub
 
 [core]
     excludesfile = ~/.gitignore_global
-
-[diff]
-    tool = difftastic
-    external = difft
-
 [difftool]
     prompt = false
-
-[difftool "difftastic"]
-    cmd = difft "$LOCAL" "$REMOTE"
-
 [pager]
     log = cat
-    difftool = true
+    diff = hunk pager
 
 [commit]
-	gpgsign = true
+    gpgsign = true
 
 [color]
     ui = always
