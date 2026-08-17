@@ -36,13 +36,12 @@ Thumbs.db
 .ipynb_checkpoints
 pyrightconfig.json
 requirements.in
-
-# uv lockfile
-uv.lock
 *.egg-info
+uv.lock
 
 # JS
 node_modules/
+.vite/
 
 # Editor files
 .vscode
@@ -51,11 +50,27 @@ node_modules/
 
 # environment
 .env
+.env.*
+!.env.example
 
 # AI Assistants
 CLAUDE.md
 AGENT.md
+AGENTS.md
+.agents/
+.agent/
 .claude/
+.beads/
+.bv/
+.opencode/
+.playwright-mcp/
+.playwright-cli/
+.pi/
+
+# Personal
+TODO/
+PLAN/
+plan/
 
 # Temporary directories
 tmp/
