@@ -8,11 +8,11 @@ export PAGER="less -FX"
 export VISUAL=nvim
 export EDITOR="$VISUAL"
 
+# Claude
+export CLAUDE_CODE_NO_FLICKER=1
+
 # Homebrew
 export HOMEBREW_NO_AUTO_UPDATE=1
-
-# Use ipdb for Python debugging
-export PYTHONBREAKPOINT=ipdb.set_trace
 
 # TODO: See if needed
 export SSH_KEY_PATH=$HOME/.ssh/id_rsa.pub
@@ -29,3 +29,8 @@ export PIPENV_VERBOSITY=-1
 
 . "$HOME/.cargo/env"
 
+# Try experiment directories
+export TRY_PATH="$HOME/Projects/tries"
+
+# Vite+ bin (https://viteplus.dev)
+. "$HOME/.vite-plus/env"
