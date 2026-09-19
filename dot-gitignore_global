@@ -77,3 +77,5 @@ tmp/
 var/
 
 .vagrant/
+
+**/.claude/settings.local.json
