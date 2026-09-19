@@ -113,7 +113,7 @@ alias dcl='docker compose logs -f'
 alias oc="TERM=xterm-color oc"
 oct() {
     oc project
-    oc rsh deployment/terminal bash -l
+    oc rsh  --shell=/bin/bash deployment/terminal
 }
 # Virtualenv
 alias v.a='source .venv/bin/activate'
