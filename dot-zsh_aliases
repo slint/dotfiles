@@ -3,6 +3,7 @@
 # Config bare repo management
 alias dtf='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 
+
 # Generic
 alias zshrc='$EDITOR ~/.zshrc'
 alias r!='source ~/.zshrc'
@@ -17,6 +18,7 @@ alias ungron='gron -u'
 alias md='f() { mkdir -p $1 && cd $1 }; f'
 alias cc-yolo='claude --dangerously-skip-permissions'
 alias cy='claude --dangerously-skip-permissions'
+alias claude-cern='CLAUDE_CONFIG_DIR=~/.claude-cern claude'
 alias cx-yolo='codex --yolo'
 alias zen='zen-py'
 alias ls='lsd'
