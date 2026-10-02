@@ -21,6 +21,7 @@ alias cy='claude --dangerously-skip-permissions'
 alias claude-cern='CLAUDE_CONFIG_DIR=~/.claude-cern claude'
 alias cx-yolo='codex --yolo'
 alias zen='zen-py'
+alias zens='zen-py --sandbox'
 alias ls='lsd'
 alias obs='Obsidian'
 
