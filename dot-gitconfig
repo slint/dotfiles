@@ -70,3 +70,6 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+[credential "https://ampcode.com/"]
+	helper = 
+	helper = !amp git-credential-helper
