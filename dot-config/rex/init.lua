@@ -43,6 +43,8 @@ rex.bind(prefix .. ",", "client.tab.rename")
 rex.bind(prefix .. "shift+4", "session.rename") -- $
 require("projects")
 rex.bind(prefix .. "o", "native_project_picker")
+require("urls")
+rex.bind(prefix .. "ctrl+u", "url_picker")
 rex.bind(prefix .. "j", "session.switch")
 rex.bind(prefix .. "s", "session.switch")
 rex.bind(prefix .. "k", "session.close")
