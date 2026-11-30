@@ -16,6 +16,8 @@ zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit snippet OMZP::common-aliases
+# -i prompts need a human on a tty; agent shells run without one
+[[ ! -t 0 ]] && unalias rm cp mv 2>/dev/null
 zinit snippet OMZL::async_prompt.zsh
 zinit snippet OMZL::git.zsh
 zinit snippet OMZP::git
