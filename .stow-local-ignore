@@ -1,0 +1,24 @@
+# Keep Stow's default exclusions when adding local rules.
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# Working files and generated Rex data must not be linked into $HOME.
+^/\.amp
+__pycache__
+.+\.py[cod]
+^/dot-config/rex/project-sessions\.json$
+^/dot-config/rex/agent-recovery/

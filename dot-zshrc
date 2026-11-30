@@ -270,3 +270,14 @@ fi
 
 # sentry
 fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+
+# Resume recorded agents automatically in panes restored by Rex.
+source "$HOME/.config/rex/agent-recovery.zsh"
+
+# Keep Rex's matching CLI first, per https://www.superlogical.com/rex/docs/automate/cli#path.
+# Outside Rex (e.g. Ghostty), use the CLI bundled with the installed app.
+if [[ -n ${REX_BIN_DIR:-} ]]; then
+  export PATH="$REX_BIN_DIR:$PATH"
+elif [[ -x "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" ]]; then
+  export PATH="/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS:$PATH"
+fi

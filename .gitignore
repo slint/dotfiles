@@ -1,0 +1,5 @@
+# Rex runtime data belongs under XDG_STATE_HOME, never in the config.
+/dot-config/rex/project-sessions.json
+/dot-config/rex/agent-recovery/
+__pycache__/
+*.py[cod]
