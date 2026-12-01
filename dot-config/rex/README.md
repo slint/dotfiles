@@ -20,7 +20,7 @@ Edits through either path change the same files.
 | `projects.lua` | Native project picker and project sessions |
 | `projects.py` | Project discovery |
 | `agent-recovery.zsh` | Outer-shell recovery integration, sourced by `dot-zshrc` |
-| `agent-recovery.py` | Recovery records, shell-ready handling, Claude hook installer |
+| `agent-recovery.py` | Amp recovery records and shell-ready handling |
 | `amp-recovery.py` | Rex event watcher for Amp conversation recovery |
 
 The project picker reads roots and bookmarks from
@@ -71,17 +71,34 @@ Quick-terminal activation was discussed but has no binding here.
 ## Recovery review
 
 Rex's [native restore](https://www.superlogical.com/rex/docs/features/session-restore)
-now resumes Claude conversations through its own hook and trust rule,
+resumes Claude conversations through its own hook and trust rule,
 including allowed launch flags.
-This overlaps our Claude capture hooks and shell relaunch logic.
-They are candidates for removal after native recovery is verified.
+The server is now preview.25, API revision 24.
+Keep the hook installed by `rex skill setup --agent claude`;
+the custom Claude capture/exit hooks and relaunch logic have been removed.
+Old Claude disk records are ignored, so they cannot reopen stale conversations.
 
-The running server is still preview.21, API revision 18,
-and has no `program_resume_records` method.
-The CLI bundled in `/Applications/Rex.app` is preview.25
-and already lists native Claude resume rules.
-Updating the client alone has not updated this running server.
-No server restart or crash-recovery test was performed during this review.
+The update from preview.21 restored all nine saved panes,
+but the old server had no native Claude resume records.
+The custom recovery also failed because it pointed to the removed Rex Beta app.
+Four Claude conversations were recovered from their histories in their original
+panes and now have trusted native resume records.
+
+An isolated server restart exposed a second problem with shell startup.
+Rex launches its resume command through `zsh +m -ilc` under macOS `login`.
+Powerlevel10k enables job control while loading,
+leaving Claude in a background process group where terminal input suspends it.
+`dot-zshrc` now skips Powerlevel10k when `ZSH_EXECUTION_STRING` is nonempty,
+leaving command-launching shells free of prompt machinery.
+Normal interactive shells still load the theme.
+
+Verified with a real Claude conversation copy on an isolated preview.25 server.
+Both a clean restart and a forced server crash restored the same conversation,
+directory, model, and permission flag; `/help` confirmed keyboard input worked.
+A shell-only pane remained a shell.
+After `/exit`, Claude's record cleared and another restart left it closed.
+The returned interactive shell still loaded Powerlevel10k.
+The main server was not restarted during verification.
 
 Rex ships no Amp resume rule.
 A custom rule can trust `amp threads continue T-<uuid>`,
@@ -91,11 +108,11 @@ including for sessions launched with bare `amp`.
 Replacing its disk records and shell relaunch code with native resumption
 would still require an Amp reporting integration.
 
-The custom recovery is currently broken:
-`agent-recovery.py` hardcodes the removed `/Applications/Rex Beta.app` path,
-and `amp-watcher.log` reports executable-not-found failures for that path.
-No watcher process was running when checked.
-Recovery code and Claude hooks have been left unchanged.
+The Amp helper now resolves `rex` through `PATH`.
+`dot-zshrc` selects `REX_BIN_DIR`, or the installed Rex app's CLI outside Rex,
+before starting the watcher.
+Claude profiles with a separate `CLAUDE_CONFIG_DIR` need their own native hook.
+Rex does not preserve variables exported by hand when resuming a program.
 
 ## URL opening and copy mode
 
@@ -142,7 +159,7 @@ It does not add tmux-style opening of the current copy-mode selection.
 
 Rex changes frequently, and client and server versions can differ.
 The last inspection found Mac client `0.1.0-preview.37`
-and server/CLI `0.1.0-preview.21`, API revision 18.
+and server/CLI `0.1.0-preview.25`, API revision 24.
 These are observations, not version requirements.
 `rex version` alone does not identify the running Mac client version.
 

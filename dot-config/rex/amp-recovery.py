@@ -100,7 +100,7 @@ def watch(server, state):
             ).strip()
             if executable not in help_cache:
                 help_cache[executable] = subprocess.check_output([executable, "--help"], text=True, timeout=5)
-            flags = recovery.resume_arguments(argv, help_cache[executable], agent="amp")
+            flags = recovery.resume_arguments(argv, help_cache[executable])
             tracked[key] = {
                 "pid": pid, "tty": tty, "cwd": cwd, "executable": executable,
                 "launch_args": flags, "started": time.mktime(time.strptime(started)),

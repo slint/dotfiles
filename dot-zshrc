@@ -2,7 +2,9 @@
 # zmodload zsh/zprof
 
 # Enable Powerlevel10k instant prompt.
-source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+# A command-launching shell has no prompt. Powerlevel10k's job control breaks
+# the foreground process group of Rex's native resume launcher on macOS.
+[[ -z ${ZSH_EXECUTION_STRING-} ]] && source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 
 # Zinit
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
@@ -11,7 +13,9 @@ autoload -Uz _zinit
 (( ${+_comps} )) && _comps[zinit]=_zinit
 
 ## Plugins - Immediate Loading
-zinit ice depth=1; zinit light romkatv/powerlevel10k
+if [[ -z ${ZSH_EXECUTION_STRING-} ]]; then
+  zinit ice depth=1; zinit light romkatv/powerlevel10k
+fi
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
@@ -243,7 +247,7 @@ source $HOME/.zsh_aliases
 zinit wait'3' lucid atload'source $HOME/.zsh_aliases' for zdharma-continuum/null
 
 # powerlevel10k init (MUST be at the end!)
-source ~/.p10k.zsh
+[[ -z ${ZSH_EXECUTION_STRING-} ]] && source ~/.p10k.zsh
 
 # direnv (lazy-load on first directory change to avoid instant prompt warnings)
 _direnv_lazy_init() {
@@ -271,13 +275,13 @@ fi
 # sentry
 fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 
-# Resume recorded agents automatically in panes restored by Rex.
-source "$HOME/.config/rex/agent-recovery.zsh"
-
 # Keep Rex's matching CLI first, per https://www.superlogical.com/rex/docs/automate/cli#path.
 # Outside Rex (e.g. Ghostty), use the CLI bundled with the installed app.
 if [[ -n ${REX_BIN_DIR:-} ]]; then
   export PATH="$REX_BIN_DIR:$PATH"
-elif [[ -x "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" ]]; then
-  export PATH="/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS:$PATH"
+elif [[ -x "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" ]]; then
+  export PATH="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS:$PATH"
 fi
+
+# Amp still needs custom recovery; Claude uses Rex's native resume protocol.
+source "$HOME/.config/rex/agent-recovery.zsh"

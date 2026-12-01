@@ -26,7 +26,7 @@ See the [Rex setup notes](dot-config/rex/README.md) for the file map,
 keybindings, URL picker, and commands for checking the current API.
 
 `dot-config/rex/` contains the keybindings, the native project picker,
-and the Claude/Amp recovery helpers.
+and the Amp recovery helpers.
 Stow links it to `~/.config/rex/`;
 `dot-zshrc` already loads the recovery shell integration and adds Rex to `PATH`.
 This setup targets the local macOS Rex server.
@@ -39,7 +39,7 @@ Leave it alone when stowing the new Rex configuration:
 ```sh
 stow --dotfiles --simulate --verbose --ignore='^dot-tmux\.conf$' .
 stow --dotfiles --verbose --ignore='^dot-tmux\.conf$' .
-/opt/homebrew/bin/python3 ~/.config/rex/agent-recovery.py install-claude-hooks
+rex skill setup --agent claude
 rex config check
 rex config reload
 ```
@@ -48,9 +48,8 @@ Run these commands from `~/.dotfiles`.
 On a fresh machine without conflicting files, `stow --dotfiles .` is enough.
 Move any existing Rex config aside first;
 avoid `--adopt` and `git reset --hard` when installing Rex over an existing setup.
-The hook installer merges only the recovery hooks into `~/.claude/settings.json`
-(or `$CLAUDE_CONFIG_DIR/settings.json`) and can be rerun without duplicating them.
-It preserves other settings and Rex's native Claude hooks.
+Rex installs its native Claude hook in `~/.claude/settings.json`.
+Repeat setup with `CLAUDE_CONFIG_DIR` set when using another Claude profile.
 The personal settings file stays outside this repository.
 
 `Ctrl+A O` opens the native project picker.
@@ -76,11 +75,11 @@ State directories are created as needed on a fresh machine.
 `.gitignore` and `.stow-local-ignore` also exclude Python caches and legacy
 Rex state if they are accidentally generated in the config directory.
 
-After a server restart, Rex restores its layout and each restored outer shell
-is configured to resume the recorded agent with its original conversation
-and launch options.
+After a server restart, Rex restores its layout and natively resumes Claude
+with its saved conversation and trusted launch options.
+The shell integration resumes recorded Amp threads separately.
 The [recovery review](dot-config/rex/README.md#recovery-review) records the
-current executable-path failure and overlap with Rex's native resumption.
+restart checks and the Powerlevel10k startup fix required on this Mac.
 A deliberate agent exit disarms recovery for that pane.
 There is no save shortcut to remember.
 Backing up this repository preserves the setup, but recovering existing
