@@ -53,6 +53,8 @@ rex.action{
     split = 61
     check({"https://example.net/st", "https://example.com/bell", "https://example.org/color"})
     split = nil
+    input = "see\27[1Chttps://a.example/x\27[2Cnext"
+    check({"https://a.example/x"})
     input = "No links here. ssh://host javascript:alert(1) git@example.com:repo"
     check({})
     assert(offered.title == "No URLs in this pane")
@@ -61,6 +63,6 @@ rex.action{
     for i = 1, 2000 do expected[i] = "https://example.org/" .. (2002 - i) end
     input = table.concat(many, "\n")
     check(expected)
-    return "Passed: selection, cancellation, ordering, deduplication, delimiters, query/fragment, www, color, OSC 8 BEL/ST, chunking, empty input, 2000-item limit"
+    return "Passed: selection, cancellation, ordering, deduplication, delimiters, query/fragment, www, color, OSC 8 BEL/ST, chunking, cursor-forward gaps, empty input, 2000-item limit"
   end,
 }
