@@ -45,6 +45,9 @@ require("projects")
 rex.bind(prefix .. "o", "native_project_picker")
 require("urls")
 rex.bind(prefix .. "ctrl+u", "url_picker")
+for _, kind in ipairs(require("matches")) do
+  rex.bind(prefix .. kind.key, kind.name)
+end
 rex.bind(prefix .. "j", "session.switch")
 rex.bind(prefix .. "s", "session.switch")
 rex.bind(prefix .. "k", "session.close")
@@ -82,7 +85,6 @@ rex.bind("cmd+[Backquote]", "client.visibility.toggle")
 
 -- Pending ports, deliberately not mapped to misleading near-equivalents:
 -- Ctrl+A Tab: Extrakto picker; y/Y: copy command line / pane cwd.
--- Ctrl+A Ctrl+c/f and Alt+d/i/h: typed regex extraction pickers.
 -- Ctrl+A =: synchronize panes; Ctrl+A +: rearrange into a tiled grid.
 -- Copy-mode o / Ctrl+o / Shift+s: open, edit, search selection.
 -- Ctrl+A [: vi copy mode; Ctrl+A Ctrl+k: tms kill-and-jump ordering.

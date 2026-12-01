@@ -14,7 +14,9 @@ Edits through either path change the same files.
 | File | Purpose |
 | --- | --- |
 | `init.lua` | Keybindings and the explicit Match Ghostty Appearance action |
+| `scrollback.lua` | Captures the focused pane's scrollback as plain text |
 | `urls.lua` | Scrollback URL extraction and the native URL picker |
+| `matches.lua` | Scrollback pickers for paths, croc codes, UUIDs, IPs, and hashes |
 | `projects.lua` | Native project picker and project sessions |
 | `projects.py` | Project discovery |
 | `agent-recovery.zsh` | Outer-shell recovery integration, sourced by `dot-zshrc` |
@@ -48,6 +50,8 @@ Native Rex Cmd shortcuts remain available.
 | Prefix `c`, `n`, `p`, `,`, `1`-`9` | Create, navigate, rename, or select tabs |
 | Prefix `o` | Native project picker |
 | Prefix Ctrl+U | Open a URL from this pane's scrollback |
+| Prefix Ctrl+F / Ctrl+C | Copy a file path / croc code from scrollback |
+| Prefix Alt+`d` / `i` / `h` | Copy a UUID / IP address / git hash from scrollback |
 | Prefix `j` or `s` / `k` | Switch session / close session |
 | Prefix `w` | Go to Anything |
 | Prefix `$`, `(`, `)` | Rename session, previous session, next session |
@@ -124,6 +128,14 @@ No open-selection action was found in the inspected action list.
 Some pending-port comments in `init.lua` therefore lag the current API.
 
 The picker uses `rex.ui.pick` and queues `client.url.open` after selection.
+
+The other tmux regex searches are pickers in `matches.lua`,
+on the same prefix keys.
+Choosing a match copies it with `pbcopy`, replacing tmux search + yank,
+so the copy lands on the Rex server's Mac.
+File paths need a directory and an extension starting with a letter;
+trailing `:line:col` is dropped.
+Git hashes are 7 to 40 hex characters with at least one letter.
 It does not add tmux-style opening of the current copy-mode selection.
 
 ## Checking the installed API
