@@ -40,5 +40,10 @@
   {
     "key": "alt+g",
     "command": "issue.copyGithubPermalink"
+  },
+  {
+    "key": "alt+f8",
+    "command": "-editor.action.marker.next",
+    "when": "editorFocus"
   }
 ]

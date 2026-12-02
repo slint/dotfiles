@@ -1,0 +1,273 @@
+{
+  "editor.cursorSurroundingLines": 10,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.cursorBlinking": "phase",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.fontFamily": "Hack, Menlo, Monaco, 'Courier New', monospace",
+  "editor.minimap.enabled": true,
+  "editor.minimap.maxColumn": 90,
+  "editor.minimap.renderCharacters": false,
+  "editor.minimap.showSlider": "always",
+  "editor.renderWhitespace": "boundary",
+  "editor.rulers": [79, 88],
+  "editor.snippetSuggestions": "inline",
+  "editor.tabCompletion": "on",
+  "editor.tabSize": 2,
+  "editor.wordWrap": "on",
+
+  "diffEditor.ignoreTrimWhitespace": false,
+  "git.mergeEditor": true,
+
+  "[rust]": {
+    "editor.formatOnSave": true,
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features",
+    "editor.formatOnSave": false
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.ruff": "always",
+      "source.fixAll.ruff": "always",
+    },
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "charliermarsh.ruff",
+  },
+  "[csv]": {
+    "files.trimTrailingWhitespace": false
+  },
+  "[plaintext]": {
+    "files.trimTrailingWhitespace": false
+  },
+  "security.workspace.trust.untrustedFiles": "open",
+
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact"
+  },
+
+  "files.associations": {
+    "**/templates/**/*.html": "jinja-html",
+    "invenio.cfg": "python"
+  },
+  "files.defaultLanguage": "python",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/_build": true,
+    "build/": true,
+    "**/.cache": true,
+    "**/.ruff_cache": true,
+    "**/.coverage": true,
+    "**/.coverage.*": true,
+    "**/.DS_Store": true,
+    "**/.elixir_ls": true,
+    "**/.git": true,
+    "**/.hg": true,
+    "**/.pytest_cache": true,
+    "**/.venv": true,
+    "**/.svn": true,
+    "**/.vscode/tags": true,
+    "**/*.egg-info": true,
+    "**/*.eggs": true,
+    "**/*.pid": true,
+    "**/*.pyc": true,
+    "**/*.secret": true,
+    "**/bower_components": true,
+    "**/coverage": true,
+    "**/CVS": true,
+    "**/node_modules": true,
+  },
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  "search.exclude": {
+    "**/.pytest_cache": true,
+    "**/.venv": true,
+    "**/translations": true,
+  },
+  "window.title": "${dirty} ${activeEditorMedium}${separator}${rootName}",
+  "workbench.startupEditor": "none",
+  "workbench.sideBar.location": "right",
+  "workbench.editor.revealIfOpen" : true,
+  "extensions.ignoreRecommendations": true,
+  "gitlens.codeLens.enabled": false,
+  "gitlens.statusBar.enabled": false,
+  "explorer.confirmDelete": false,
+  "githubPullRequests.pullBranch": "never",
+  "editor.stickyScroll.enabled": true,
+  "python.analysis.typeCheckingMode": "standard",
+  "python.locator": "native",
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": true,
+    "scminput": true
+  },
+  "editor.accessibilitySupport": "off",
+  "[properties]": {},
+  "redhat.telemetry.enabled": true,
+  "vim.highlightedyank.enable": true,
+  "[nginx]": {
+    "editor.defaultFormatter": "raynigon.nginx-formatter"
+  },
+  "vim.normalModeKeyBindings": [
+    {
+      "before": ["g", "v"],
+      "commands": ["editor.action.revealDefinitionAside"],
+      "when": "editorHasDefinitionProvider && editorTextFocus && !isInEmbeddedEditor"
+    },
+    {
+        "before": ["]", "d"],
+        "commands": ["editor.action.marker.nextInFiles"],
+        "silent": true
+    },
+    {
+        "before": ["[", "d"],
+        "commands": ["editor.action.marker.prevInFiles"],
+        "silent": true
+    }
+  ],
+  "vim.useSystemClipboard": true,
+  "git.openRepositoryInParentFolders": "never",
+  "git.blame.editorDecoration.enabled": true,
+  "search.sortOrder": "modified",
+  "github.copilot.editor.enableAutoCompletions": true,
+  "[yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "ruff.nativeServer": true,
+  "update.showReleaseNotes": false,
+  "python.analysis.autoFormatStrings": true,
+  "scm.showIncomingChanges": "never",
+  "scm.showHistoryGraph": false,
+  "scm.showChangesSummary": false,
+  "githubPullRequests.allowFetch": false,
+  "githubPullRequests.commentExpandState": "collapseAll",
+  "githubPullRequests.postCreate": "none",
+  "githubIssues.assignWhenWorking": false,
+  "markdown-table-formatter.markdownGrammarScopes": [
+    "markdown",
+    "python"
+  ],
+  "gitlens.advanced.messages": {
+    "suppressIntegrationRequestTimedOutWarning": true
+  },
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "scm.defaultViewMode": "tree",
+  "amp.mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless",
+        "--isolated"
+      ]
+    }
+  },
+  "amp.commands.allowlist": [
+    "./build.py",
+    "./server.py",
+    "pkill"
+  ],
+  "amp.permissions": [
+    {
+      "tool": "Bash",
+      "matches": {
+        "cmd": "./build.py"
+      },
+      "action": "allow"
+    },
+    {
+      "tool": "Bash",
+      "matches": {
+        "cmd": "./server.py"
+      },
+      "action": "allow"
+    },
+    {
+      "tool": "Bash",
+      "matches": {
+        "cmd": "pkill"
+      },
+      "action": "allow"
+    }
+  ],
+  "[jinja-html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.png": "luna.editor"
+  },
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "[dockercompose]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "advanced",
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "editor.tokenColorCustomizations": {
+ "textMateRules": [
+      {
+          "scope": "heading.1.markdown entity.name.section.markdown, heading.1.markdown punctuation.definition.heading.markdown",
+          "settings": {
+              "foreground": "#ff5555",
+          }
+      },
+      {
+          "scope": "heading.2.markdown entity.name.section.markdown, heading.2.markdown punctuation.definition.heading.markdown",
+          "settings": {
+              "foreground": "#ffb86c",
+          }
+      },
+      {
+          "scope": "heading.3.markdown entity.name.section.markdown, heading.3.markdown punctuation.definition.heading.markdown",
+          "settings": {
+              "foreground": "#f1fa8c",
+          }
+      },
+      {
+          "scope": "heading.4.markdown entity.name.section.markdown, heading.4.markdown punctuation.definition.heading.markdown",
+          "settings": {
+              "foreground": "#50fa7b",
+          }
+      },
+      {
+          "scope": "heading.5.markdown entity.name.section.markdown, heading.5.markdown punctuation.definition.heading.markdown",
+          "settings": {
+              "foreground": "#8be9fd",
+          }
+      },
+      {
+          "scope": "heading.6.markdown entity.name.section.markdown, heading.6.markdown punctuation.definition.heading.markdown",
+          "settings": {
+              "foreground": "#bd93f9",
+          }
+      }
+    ]
+  },
+  "chat.tools.terminal.outputLocation": "chat",
+  "tailwindCSS.includeLanguages": {
+    "plaintext": "jinja-html",
+    "jinja-html": "html",
+    "django-html": "html"
+  },
+  "tailwindCSS.experimental.configFile": "/Users/aioannid/src/zenodo-rdm/tailwind.css",
+  "prettier.configPath": "/Users/aioannid/src/zenodo-rdm/.prettierrc",
+  "tailwindClassSorter.formatOnSave": true
+}
