@@ -1,0 +1,29 @@
+# Project catalogue for Ctrl+A O, in tms's search_dirs/bookmarks format.
+
+[[search_dirs]]
+path = "~/Projects"
+depth = 3
+
+[[search_dirs]]
+path = "~/Sandbox"
+depth = 2
+
+[[search_dirs]]
+path = "~/src"
+depth = 2
+
+[[bookmarks]]
+path = "~/.config/nvim"
+
+[[bookmarks]]
+path = "~/Sandbox"
+
+[[bookmarks]]
+path = "~/Obsidian/master"
+name = "obsidian"
+
+[[bookmarks]]
+path = "~/etc/agent-files"
+
+[[bookmarks]]
+path = "~/.dotfiles"

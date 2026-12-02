@@ -53,8 +53,7 @@ Repeat setup with `CLAUDE_CONFIG_DIR` set when using another Claude profile.
 The personal settings file stays outside this repository.
 
 `Ctrl+A O` opens the native project picker.
-It reads Git search roots and bookmarks from
-`~/Library/Application Support/tms/config.toml`, which remains outside this repo.
+It reads Git search roots and bookmarks from `dot-config/rex/projects.toml`.
 Rex's app preferences, including the currently selected font and theme,
 are also managed by the app rather than Stow.
 

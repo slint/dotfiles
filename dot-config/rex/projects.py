@@ -1,4 +1,4 @@
-"""Read the existing tms catalogue for Rex."""
+"""Read the project catalogue in projects.toml for Rex."""
 import json
 from pathlib import Path
 
@@ -43,7 +43,7 @@ def catalogue(config):
 
 
 def main():
-    path = Path.home() / "Library/Application Support/tms/config.toml"
+    path = Path(__file__).with_name("projects.toml")
     with path.open("rb") as stream:
         config = tomllib.load(stream)
     print(json.dumps(catalogue(config)))

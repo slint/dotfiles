@@ -19,12 +19,12 @@ Edits through either path change the same files.
 | `matches.lua` | Scrollback pickers for paths, croc codes, UUIDs, IPs, and hashes |
 | `projects.lua` | Native project picker and project sessions |
 | `projects.py` | Project discovery |
+| `projects.toml` | Project search roots and bookmarks |
 | `agent-recovery.zsh` | Outer-shell recovery integration, sourced by `dot-zshrc` |
 | `agent-recovery.py` | Amp recovery records and shell-ready handling |
 | `amp-recovery.py` | Rex event watcher for Amp conversation recovery |
 
-The project picker reads roots and bookmarks from
-`~/Library/Application Support/tms/config.toml`.
+The project picker reads roots and bookmarks from `projects.toml`.
 It currently supports local Mac sessions only.
 Its Python executable is `/opt/homebrew/bin/python3`.
 

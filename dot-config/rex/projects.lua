@@ -1,4 +1,4 @@
--- Local Mac project launcher. Discovery reads the user's existing tms config.
+-- Local Mac project launcher. Discovery reads projects.toml.
 local directory = os.getenv("HOME") .. "/.config/rex/"
 local python = "/opt/homebrew/bin/python3"
 local state_directory = (os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")) .. "/rex/"
@@ -51,13 +51,13 @@ rex.action{
   title = "Open Project Session (Native)…",
   run = function(ctx)
     if ctx.server then
-      error("This picker uses this Mac's tms paths; open it from a local Rex session", 0)
+      error("This picker uses this Mac's project paths; open it from a local Rex session", 0)
     end
     if not rex.ui or not rex.ui.pick then
       error("The native project picker requires a Rex app and server with Custom UI support (API revision 17 or newer). Update Rex, then retry Ctrl+A O.", 0)
     end
     local entries = assert(rex.json.decode(command{ python, directory .. "projects.py" }))
-    if #entries == 0 then error("No Git projects or bookmarks found in your tms configuration", 0) end
+    if #entries == 0 then error("No Git projects or bookmarks found in projects.toml", 0) end
     local items, by_path = {}, {}
     local home = os.getenv("HOME") .. "/"
     for _, entry in ipairs(entries) do
