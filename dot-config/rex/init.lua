@@ -54,8 +54,25 @@ rex.bind(prefix .. "k", "session.close")
 rex.bind(prefix .. "w", "pane.go_to")
 rex.bind(prefix .. "shift+9", "session.previous") -- (
 rex.bind(prefix .. "shift+0", "session.next")     -- )
+-- client.tab.goto counts tabs across every session in the sidebar;
+-- tmux-style numbering counts only the current session's windows.
 for index = 1, 9 do
-  rex.bind(prefix .. tostring(index), "client.tab.goto", { index = index })
+  local name = "session_tab_" .. index
+  rex.action{
+    name = name,
+    title = "Go to Session Tab " .. index,
+    run = function(ctx)
+      local view = assert(rex.call("session.view", { session_id = ctx.session_id }))
+      local window = (view.windows or {})[index]
+      if not window then return end
+      -- The app keeps its own selected tab; session.focus_window doesn't move it.
+      rex.client.queue("session.select", {
+        session_id = ctx.session_id,
+        window_id = window.window_id,
+      })
+    end,
+  }
+  rex.bind(prefix .. tostring(index), name)
 end
 
 -- Preserve the directions in ~/.tmux.conf, including j=up and k=down.
